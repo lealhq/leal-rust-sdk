@@ -43,6 +43,9 @@ pub struct CreateCardsResponse {
     /// Card name (e.g. 'Coffee Loyalty Card')
     #[serde(default)]
     pub name: String,
+    /// Language of the wording Leal puts on wallet passes ('Stamps', 'Next reward' and so on): 'en', 'de', 'es', 'fr', 'it', 'ja' or 'pt'. Null means English. Text you supply (header, fields, rewards) is never translated
+    #[serde(default)]
+    pub pass_language: String,
     /// What the wallet pass QR holds: 'link' (the customer's invite link with the card code after the #, readable by the Leal scanner and by `search`) or 'code' (the bare card code). Cards created before referrals use 'code'
     #[serde(default)]
     pub qr_style: String,
@@ -122,6 +125,7 @@ pub struct CreateCardsResponseBuilder {
     id: Option<i64>,
     initial_stamps: Option<i64>,
     name: Option<String>,
+    pass_language: Option<String>,
     qr_style: Option<String>,
     referee_stamps: Option<f64>,
     referrals_enabled: Option<bool>,
@@ -209,6 +213,11 @@ impl CreateCardsResponseBuilder {
 
     pub fn name(mut self, value: impl Into<String>) -> Self {
         self.name = Some(value.into());
+        self
+    }
+
+    pub fn pass_language(mut self, value: impl Into<String>) -> Self {
+        self.pass_language = Some(value.into());
         self
     }
 
@@ -313,6 +322,7 @@ impl CreateCardsResponseBuilder {
     /// - [`id`](CreateCardsResponseBuilder::id)
     /// - [`initial_stamps`](CreateCardsResponseBuilder::initial_stamps)
     /// - [`name`](CreateCardsResponseBuilder::name)
+    /// - [`pass_language`](CreateCardsResponseBuilder::pass_language)
     /// - [`qr_style`](CreateCardsResponseBuilder::qr_style)
     /// - [`referee_stamps`](CreateCardsResponseBuilder::referee_stamps)
     /// - [`referrals_enabled`](CreateCardsResponseBuilder::referrals_enabled)
@@ -370,6 +380,9 @@ impl CreateCardsResponseBuilder {
                 .initial_stamps
                 .ok_or_else(|| BuildError::missing_field("initial_stamps"))?,
             name: self.name.ok_or_else(|| BuildError::missing_field("name"))?,
+            pass_language: self
+                .pass_language
+                .ok_or_else(|| BuildError::missing_field("pass_language"))?,
             qr_style: self
                 .qr_style
                 .ok_or_else(|| BuildError::missing_field("qr_style"))?,

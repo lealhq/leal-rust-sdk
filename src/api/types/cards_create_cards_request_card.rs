@@ -29,6 +29,9 @@ pub struct CreateCardsRequestCard {
     /// Card name (e.g. 'Coffee Loyalty Card')
     #[serde(default)]
     pub name: String,
+    /// Language of the wording Leal puts on wallet passes. Send null for the default, English. Changing it refreshes installed passes without notifying customers
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pass_language: Option<CreateCardsRequestCardPassLanguage>,
     /// What the wallet pass QR holds. Defaults to 'link' for new cards
     #[serde(skip_serializing_if = "Option::is_none")]
     pub qr_style: Option<CreateCardsRequestCardQrStyle>,
@@ -100,6 +103,7 @@ pub struct CreateCardsRequestCardBuilder {
     header_text: Option<String>,
     initial_stamps: Option<i64>,
     name: Option<String>,
+    pass_language: Option<CreateCardsRequestCardPassLanguage>,
     qr_style: Option<CreateCardsRequestCardQrStyle>,
     referee_stamps: Option<f64>,
     referrals_enabled: Option<bool>,
@@ -160,6 +164,11 @@ impl CreateCardsRequestCardBuilder {
 
     pub fn name(mut self, value: impl Into<String>) -> Self {
         self.name = Some(value.into());
+        self
+    }
+
+    pub fn pass_language(mut self, value: CreateCardsRequestCardPassLanguage) -> Self {
+        self.pass_language = Some(value);
         self
     }
 
@@ -252,6 +261,7 @@ impl CreateCardsRequestCardBuilder {
             header_text: self.header_text,
             initial_stamps: self.initial_stamps,
             name: self.name.ok_or_else(|| BuildError::missing_field("name"))?,
+            pass_language: self.pass_language,
             qr_style: self.qr_style,
             referee_stamps: self.referee_stamps,
             referrals_enabled: self.referrals_enabled,

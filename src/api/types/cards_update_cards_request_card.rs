@@ -29,6 +29,9 @@ pub struct UpdateCardsRequestCard {
     /// Card name
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
+    /// Language of the wording Leal puts on wallet passes. Send null for the default, English. Changing it refreshes installed passes without notifying customers
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pass_language: Option<UpdateCardsRequestCardPassLanguage>,
     /// What the wallet pass QR holds. Changing it refreshes installed passes; passes still showing the old QR keep scanning
     #[serde(skip_serializing_if = "Option::is_none")]
     pub qr_style: Option<UpdateCardsRequestCardQrStyle>,
@@ -100,6 +103,7 @@ pub struct UpdateCardsRequestCardBuilder {
     header_text: Option<String>,
     initial_stamps: Option<i64>,
     name: Option<String>,
+    pass_language: Option<UpdateCardsRequestCardPassLanguage>,
     qr_style: Option<UpdateCardsRequestCardQrStyle>,
     referee_stamps: Option<f64>,
     referrals_enabled: Option<bool>,
@@ -160,6 +164,11 @@ impl UpdateCardsRequestCardBuilder {
 
     pub fn name(mut self, value: impl Into<String>) -> Self {
         self.name = Some(value.into());
+        self
+    }
+
+    pub fn pass_language(mut self, value: UpdateCardsRequestCardPassLanguage) -> Self {
+        self.pass_language = Some(value);
         self
     }
 
@@ -250,6 +259,7 @@ impl UpdateCardsRequestCardBuilder {
             header_text: self.header_text,
             initial_stamps: self.initial_stamps,
             name: self.name,
+            pass_language: self.pass_language,
             qr_style: self.qr_style,
             referee_stamps: self.referee_stamps,
             referrals_enabled: self.referrals_enabled,
