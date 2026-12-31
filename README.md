@@ -40,7 +40,7 @@ Add this to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-leal = "0.0.35"
+leal = "0.0.36"
 ```
 
 Or install via cargo:

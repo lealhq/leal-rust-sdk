@@ -9,9 +9,9 @@
     "packageRepository": "https://github.com/lealhq/leal-rust-sdk",
     "packageDocumentation": "https://www.getleal.com/developers/rust"
   },
-  "originGitCommit": "20d73905797c950fabd5234597cc29e011a1cf3d",
+  "originGitCommit": "8d7f1d129b0729ca6cec4e112131014841b02883",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
   "ciProvider": "github",
-  "sdkVersion": "0.0.35"
+  "sdkVersion": "0.0.36"
 }

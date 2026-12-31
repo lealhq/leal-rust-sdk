@@ -29,6 +29,9 @@ pub struct CreateCustomersResponse {
     /// Last name
     #[serde(default)]
     pub last_name: String,
+    /// True when this customer joined after the store's Free plan was full. Only the first name is returned until the store upgrades; stamping and redeeming work as normal
+    #[serde(default)]
+    pub locked: bool,
     /// Free form per customer data
     #[serde(default)]
     pub metadata: HashMap<String, serde_json::Value>,
@@ -61,6 +64,7 @@ pub struct CreateCustomersResponseBuilder {
     first_name: Option<String>,
     id: Option<i64>,
     last_name: Option<String>,
+    locked: Option<bool>,
     metadata: Option<HashMap<String, serde_json::Value>>,
     phone: Option<String>,
     stamp_count: Option<i64>,
@@ -113,6 +117,11 @@ impl CreateCustomersResponseBuilder {
         self
     }
 
+    pub fn locked(mut self, value: bool) -> Self {
+        self.locked = Some(value);
+        self
+    }
+
     pub fn metadata(mut self, value: HashMap<String, serde_json::Value>) -> Self {
         self.metadata = Some(value);
         self
@@ -144,6 +153,7 @@ impl CreateCustomersResponseBuilder {
     /// - [`first_name`](CreateCustomersResponseBuilder::first_name)
     /// - [`id`](CreateCustomersResponseBuilder::id)
     /// - [`last_name`](CreateCustomersResponseBuilder::last_name)
+    /// - [`locked`](CreateCustomersResponseBuilder::locked)
     /// - [`metadata`](CreateCustomersResponseBuilder::metadata)
     /// - [`phone`](CreateCustomersResponseBuilder::phone)
     /// - [`stamp_count`](CreateCustomersResponseBuilder::stamp_count)
@@ -175,6 +185,9 @@ impl CreateCustomersResponseBuilder {
             last_name: self
                 .last_name
                 .ok_or_else(|| BuildError::missing_field("last_name"))?,
+            locked: self
+                .locked
+                .ok_or_else(|| BuildError::missing_field("locked"))?,
             metadata: self
                 .metadata
                 .ok_or_else(|| BuildError::missing_field("metadata"))?,
